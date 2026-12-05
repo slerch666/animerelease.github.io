@@ -94,6 +94,11 @@ DELAYS = {
     'tokyopop.com': (30, 300),
     'www.viz.com': (30, 60),
     'yenpress.com': (1, 3),
+    # Japanese releases: Rakuten asks for <=1 req/s per app (429s below ~1.5s);
+    # CDJapan robots.txt sets Crawl-Delay: 10; AniList allows ~30 req/min
+    'openapi.rakuten.co.jp': (1.6, 2.4),
+    'www.cdjapan.co.jp': (10, 14),
+    'graphql.anilist.co': (2.2, 3),
 }
 LAST_REQUEST: dict[str, float] = {}
 REQUEST_STATS: dict[str, Stats] = {netloc: Stats() for netloc in DELAYS}

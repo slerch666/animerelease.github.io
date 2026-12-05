@@ -56,7 +56,7 @@ jobs:
           if [ -n "${{ github.event.inputs.sources }}" ]; then
             echo "list=${{ github.event.inputs.sources }}" >> "$GITHUB_OUTPUT"
           else
-            echo "list=mediaocd sentai alltheanime gkids" >> "$GITHUB_OUTPUT"
+            echo "list=mediaocd sentai alltheanime gkids rakuten" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run scraper
@@ -68,6 +68,16 @@ jobs:
           # per-run budget for Sentai product-page date fetches (rate-limited);
           # resolved dates persist in sentai.csv so the backlog fills over runs
           SENTAI_DATE_SECONDS: '900'
+          # Japanese releases (Rakuten Books API). Register the Rakuten app with
+          # allowed website = your GitHub Pages host, then add both secrets.
+          RAKUTEN_APP_ID: ${{ secrets.RAKUTEN_APP_ID }}
+          RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
+          RAKUTEN_REFERER: ${{ vars.RAKUTEN_REFERER || format('https://{0}.github.io/', github.repository_owner) }}
+          RAKUTEN_GENRE_IDS: ${{ vars.RAKUTEN_GENRE_IDS }}
+          RAKUTEN_START: ${{ vars.RAKUTEN_START || '2026-10-01' }}
+          # per-run budgets for cached English-title / subtitle enrichment
+          CDJAPAN_SECONDS: '1200'
+          ANILIST_SECONDS: '600'
         run: |
           set -o pipefail
           python lnrelease/lnrelease.py ${{ steps.sources.outputs.list }} 2>&1 | tee run.log
@@ -94,6 +104,8 @@ jobs:
           git add -u
           # pages.main() can create a brand-new year/<n>.md that -u would miss
           git add year/
+          # Japanese-release sidecar caches (new files on the first JP run)
+          git add rakuten.csv cdjapan.csv anilist.csv 2>/dev/null || true
           echo "deploy=$(git diff --staged --quiet books.csv; echo $?)" >> "$GITHUB_OUTPUT"
           if git diff --staged --quiet; then
             echo "Finished, no changes"

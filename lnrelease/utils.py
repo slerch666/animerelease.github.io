@@ -64,6 +64,7 @@ PRIMARY = (
     'Sentai Filmworks',
     'AllTheAnime',
     'GKIDS',
+    'Rakuten Books',
 )
 # fallback aggregators: their rows are dropped in parse.py when a primary source
 # already carries the same distributor's release. Amazon is the planned NA
@@ -115,8 +116,15 @@ def region_market(region: str) -> str:
     - ``NA``   — Region A / 1 / unspecified, where MediaOCD and Sentai overlap;
       a MediaOCD row with no region still merges with its Region-A Sentai twin.
 
+    - ``JP``   — Japanese-market discs (Rakuten Books). Most JP Blu-rays are
+      Region A or region-free too, so the JP sources stamp region ``JP``
+      explicitly and it must never fold into NA/FREE: a Japanese release is a
+      distinct product from the US edition of the same show.
+
     A UK edition of a title is thus a distinct release from its NA edition."""
     r = (region or '').upper().replace(' ', '')
+    if r in ('JP', 'JPN', 'JAPAN'):
+        return 'JP'
     if r in ('B', '2', 'PAL'):
         return 'UK'
     if r in ('A/B', 'FREE', 'ALL', 'REGIONFREE', 'A/B/C'):

@@ -8,6 +8,7 @@ from itertools import groupby
 from operator import attrgetter
 from pathlib import Path
 
+import jpmeta
 import publisher
 from scrape import INFO, SERIES
 from utils import (EPOCH, FORMATS, PRIMARY, SECONDARY, SOURCES, Book, Info,
@@ -28,6 +29,9 @@ for file in Path('lnrelease/publisher').glob('*.py'):
     PUBLISHERS[module.NAME] = module
 
 BOOKS = Path('books.csv')
+
+# sources whose rows are Japanese-market releases (parsed by jpmeta.parse)
+JP_SOURCES = {'Rakuten Books'}
 
 
 def clean_code(code: str) -> str:
@@ -97,6 +101,11 @@ def main() -> None:
         # they use the generic parser, so this fallback is the normal path here,
         # not an anomaly worth warning about
         module = PUBLISHERS.get(pub, publisher)
+        group = list(group)
+        if group and group[0].source in JP_SOURCES:
+            # Japanese titles: keep the display title, parse the volume
+            # directly (the NA cross-title volume guesser garbles kanji)
+            module = jpmeta
         inf: defaultdict[str, list[Info]] = defaultdict(list)
         for i in group:
             inf[i.format].append(i)
