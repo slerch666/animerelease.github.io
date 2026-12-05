@@ -56,7 +56,7 @@ jobs:
           if [ -n "${{ github.event.inputs.sources }}" ]; then
             echo "list=${{ github.event.inputs.sources }}" >> "$GITHUB_OUTPUT"
           else
-            echo "list=mediaocd sentai alltheanime" >> "$GITHUB_OUTPUT"
+            echo "list=mediaocd sentai alltheanime gkids" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run scraper

@@ -63,6 +63,7 @@ PRIMARY = (
     'MediaOCD',
     'Sentai Filmworks',
     'AllTheAnime',
+    'GKIDS',
 )
 # fallback aggregators: their rows are dropped in parse.py when a primary source
 # already carries the same distributor's release. Amazon is the planned NA
@@ -78,7 +79,7 @@ EPOCH = datetime.date(1, 1, 1)
 # origin = production country; category = anime release type (reader vocabulary,
 # not disc format). Unresolved series default to JP/TV at output time.
 ORIGINS = ('JP', 'US', 'other')
-CATEGORIES = ('TV', 'movie', 'OVA', 'ONA', 'special')
+CATEGORIES = ('TV', 'movie', 'OVA', 'ONA', 'special', 'live-action')
 # title markers that identify the release category. A parenthetical/bracketed
 # "(Movie)"/"(OVA)", a ": The Movie" subtitle, or a bare OVA/ONA token is a
 # strong signal; a bare "movie" word is not, so it is only read inside brackets.

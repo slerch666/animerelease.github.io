@@ -66,7 +66,14 @@ description: "Full release calendar for anime on Blu-ray, DVD & 4K UHD — every
 |Dec 14|[The Apothecary Diaries Season 2 - Blu-ray](https://alltheanime.com/products/apothecary-diaries-season-2-blu-ray "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Dec 14|[The Apothecary Diaries Season 2 - Blu-ray Steelbook](https://alltheanime.com/products/the-apothecary-diaries-season-2-blu-ray-steelbook "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Dec 14|[Vermeil in Gold - Blu-ray](https://alltheanime.com/products/vermeil-in-gold-blu-ray "MVM")|1|MVM|Blu-ray|
+|Dec 15|[A Destructive God Sits Next to Me - Limited Edition](https://store.gkids.com/products/a-destructive-god-sits-next-to-me-limited-edition-blu-ray "Anime Limited")|2|Anime Limited|Blu-ray|
+|Dec 15|[City Hunter: Angel Dust](https://store.gkids.com/products/city-hunter-angel-dust-blu-ray "Anime Limited")|2|Anime Limited|Blu-ray|
+|Dec 15|[CITY the Animation Collector's Edition](https://store.gkids.com/products/city-the-animation-blu-ray-collectors-edition "GKIDS")|1|GKIDS|Blu-ray|
+|Dec 15|[EX-ARM](https://store.gkids.com/products/ex-arm-blu-ray "Anime Limited")|2|Anime Limited|Blu-ray|
 |Dec 15|[HELL MODE: The Hardcore Gamer Dominates in Another World with Garbage Balancing (Season 1) Collection](https://www.sentaifilmworks.com/products/816726029979-hell-mode-the-hardcore-gamer-dominates-in-another-world-with-garbage-balancing-season-1-collection-blu-ray "Sentai Filmworks")|1|Sentai Filmworks|Blu-ray|
+|Dec 15|[Her Blue Sky - Limited Edition](https://store.gkids.com/products/her-blue-sky-limited-edition-blu-ray "Anime Limited")|1|Anime Limited|4K UHD|
+|Dec 15|[Macross Plus Movie Edition - Standard Edition](https://store.gkids.com/products/macross-plus-movie-edition-standard-edition-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
+|Dec 15|[The Case Files of Jeweler Richard - Limited Edition](https://store.gkids.com/products/the-case-files-of-jeweler-richard-limited-edition-blu-ray "Anime Limited")|2|Anime Limited|Blu-ray|
 |Dec 21|[CITY the Animation - Blu-ray](https://alltheanime.com/products/city-the-animation-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
 |Dec 21|[CITY the Animation - Collector's Edition Blu-ray](https://alltheanime.com/products/city-the-animation-collectors-edition-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
 |Dec 21|[Undead Unluck Part 1 - Blu-ray](https://alltheanime.com/products/undead-unluck-part-1-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
@@ -91,12 +98,14 @@ description: "Full release calendar for anime on Blu-ray, DVD & 4K UHD — every
 |Jan 18|[Miss Kobayashi's Dragon Maid - Season 2 SteelBook](https://alltheanime.com/products/miss-kobayashis-dragon-maid-season-2-steelbook "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Jan 18|[Ragna Crimson - Blu-ray](https://alltheanime.com/products/ragna-crimson-blu-ray "MVM")|1|MVM|Blu-ray|
 |Jan 19|[Chihayafuru (Season 1) Collection](https://www.sentaifilmworks.com/products/816726020587-chihayafuru-season-1-collection-blu-ray "Sentai Filmworks")|1|Sentai Filmworks|Blu-ray|
+|Jan 19|[cocoon - One Summer of Girlhood](https://store.gkids.com/products/cocoon-one-summer-of-girlhood-blu-ray "GKIDS")|1|GKIDS|Blu-ray|
 |Jan 25|[My Dress-up Darling - Season 1 SteelBook](https://alltheanime.com/products/my-dress-up-darling-season-1-steelbook "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Jan 25|[Sailor Moon Super S - Season 4 Limited Edition Steelbook](https://alltheanime.com/products/sailor-moon-super-s-season-4-limited-edition-steelbook "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Jan 25|[Undead Unluck Part 2 - Blu-ray](https://alltheanime.com/products/undead-unluck-part-2-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
 |Jan 25|[Undead Unluck Part 2 - Collector's Edition Blu-ray](https://alltheanime.com/products/undead-unluck-part-2-collectors-edition-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
 |Jan 25|[Ya Boy Kongming! Collector's Edition Blu-ray](https://alltheanime.com/products/ya-boy-kongming-collectors-edition-blu-ray "MVM")|1|MVM|Blu-ray|
 |Jan 26|[Petals of Reincarnation (Season 1) Collection](https://www.sentaifilmworks.com/products/816726020488-petals-of-reincarnation-season-1-collection-blu-ray "Sentai Filmworks")|1|Sentai Filmworks|Blu-ray|
+|Jan 26|[Shaun the Sheep: The Beast of Mossy Bottom](https://store.gkids.com/products/shaun-the-sheep-the-beast-of-mossy-bottom-blu-ray "GKIDS")|1|GKIDS|Multi|
 
 ### February
 
@@ -108,9 +117,11 @@ description: "Full release calendar for anime on Blu-ray, DVD & 4K UHD — every
 |Feb 01|[My Hero Academia Complete Season 7 - Blu-ray](https://alltheanime.com/products/my-hero-academia-complete-season-7-blu-ray "Crunchyroll")|1|Crunchyroll|Blu-ray|
 |Feb 01|[Princess Connect! Re:Dive - Blu-ray](https://alltheanime.com/products/princess-connect-blu-ray "Anime Limited")|1|Anime Limited|Blu-ray|
 |Feb 01|[Princess Connect! Re:Dive - Collector's Edition Blu-ray](https://alltheanime.com/products/princess-connect-collectors-edition "Anime Limited")|1|Anime Limited|Blu-ray|
+|Feb 01|[Princess Connect! Re:Dive - Collector's Edition Blu-ray](https://store.gkids.com/products/princess-connect-re-dive-collectors-edition-blu-ray "Anime Limited")|2|Anime Limited|Blu-ray|
 |Feb 08|[Attack on Titan: The Last Attack 4K UHD + Blu-ray SteelBook](https://alltheanime.com/products/attack-on-titan-the-last-attack-4k-uhd-blu-ray-steelbook "Crunchyroll")|1|Crunchyroll|4K UHD|
 |Feb 08|[I Parry Everything Collector's Edition Blu-ray](https://alltheanime.com/products/i-parry-everything-blu-ray "MVM")|1|MVM|Blu-ray|
 |Feb 22|[Sailor Moon Sailor Stars - Season 5 Limited Edition Steelbook](https://alltheanime.com/products/sailor-moon-sailor-stars-season-5-limited-edition-steelbook "Crunchyroll")|1|Crunchyroll|Blu-ray|
+|Feb 23|[The Imaginary](https://store.gkids.com/products/the-imaginary-4k-uhd-blu-ray "GKIDS")|1|GKIDS|4K UHD|
 
 ### May
 

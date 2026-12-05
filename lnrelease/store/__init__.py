@@ -32,6 +32,8 @@ PROCESSED = {
     'www.mediaocd.com': _default,
     'alltheanime.com': _default,
     'www.alltheanime.com': _default,
+    'store.gkids.com': _default,
+    'gkids.com': _default,
     'sentaifilmworks.com': _default,
     'www.sentaifilmworks.com': _default,
     'www.onepeacebooks.com': _default,
