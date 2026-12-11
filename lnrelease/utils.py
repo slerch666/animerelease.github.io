@@ -64,6 +64,7 @@ PRIMARY = (
     'Sentai Filmworks',
     'AllTheAnime',
     'GKIDS',
+    'HMV Japan',
     'Rakuten Books',
 )
 # fallback aggregators: their rows are dropped in parse.py when a primary source

@@ -25,6 +25,7 @@ from pathlib import Path
 from utils import Book, Info, Series, clean_str
 
 RAKUTEN_CSV = Path('rakuten.csv')
+HMV_CSV = Path('hmv.csv')
 CDJAPAN_CSV = Path('cdjapan.csv')
 ANILIST_CSV = Path('anilist.csv')
 
@@ -198,6 +199,17 @@ class RakutenRow:
 
 
 @dataclass
+class HmvRow:
+    sku: str
+    link: str
+    price: str = ''
+    catalog: str = ''
+    label: str = ''
+    subs_hint: str = ''
+    checked: str = ''
+
+
+@dataclass
 class CdjapanRow:
     catalog: str
     found: str = ''        # '1' found / '0' not on CDJapan
@@ -205,6 +217,7 @@ class CdjapanRow:
     subs: str = ''         # 'eng' / 'none' / '' unknown
     disc_region: str = ''  # 'Free' / 'A' / 'B' / '2' ...
     checked: str = ''      # ISO date of last fetch
+    jan: str = ''          # 13-digit JAN/GTIN-13 from CDJapan
 
 
 @dataclass
@@ -247,6 +260,14 @@ def save_rakuten(rows: dict[str, RakutenRow]) -> None:
     _save(RAKUTEN_CSV, rows)
 
 
+def load_hmv() -> dict[str, HmvRow]:
+    return _load(HMV_CSV, HmvRow)
+
+
+def save_hmv(rows: dict[str, HmvRow]) -> None:
+    _save(HMV_CSV, rows)
+
+
 def load_cdjapan() -> dict[str, CdjapanRow]:
     return _load(CDJAPAN_CSV, CdjapanRow)
 
@@ -266,6 +287,7 @@ def save_anilist(rows: dict[str, AnilistRow]) -> None:
 # ---------------------------------------------------------------- CDJapan page
 
 CDJ_NAME = re.compile(r'<span itemprop="name">(.*?)</span>', re.S)
+CDJ_JAN = re.compile(r'itemprop="gtin13"[^>]*?(?:content="(\d{12,13})"|>(\d{12,13})<)', re.S)
 TAG = re.compile(r'<[^>]+>')
 ENG_TITLE_NOISE = re.compile(
     r'\s*\[(?:[^\]]*(?:Limited|Regular|Edition|Release|w/|Bonus|Blu-ray|DVD|4K)[^\]]*)\]'
@@ -301,6 +323,12 @@ def parse_cdjapan(html_text: str) -> tuple[str, str, str]:
     region = _cell(html_text, 'Region')
     region = {'free': 'Free', 'all': 'Free', '0': 'Free'}.get(region.lower(), region.upper() if len(region) <= 3 else region)
     return title, subs, region
+
+
+def parse_cdjapan_jan(html_text: str) -> str:
+    if m := CDJ_JAN.search(html_text):
+        return m.group(1) or m.group(2) or ''
+    return ''
 
 
 def english_series(cdj_title: str) -> str:

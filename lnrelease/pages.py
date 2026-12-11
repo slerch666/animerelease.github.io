@@ -14,7 +14,7 @@ YEAR = Path('year')
 DATA = Path('data.json')
 
 
-def jp_extras(x, rakuten: dict, cdjapan: dict) -> list:
+def jp_extras(x, rakuten: dict, cdjapan: dict, hmv_by_link: dict | None = None) -> list:
     """[11 price, 12 currency, 13 subs, 14 title_en, 15 disc_region, 16 alt_link]
     for a Japanese release, or [] for everything else.
 
@@ -23,9 +23,11 @@ def jp_extras(x, rakuten: dict, cdjapan: dict) -> list:
     if x.region != 'JP':
         return []
     r = rakuten.get(x.upc) or rakuten.get(x.link)
+    h = (hmv_by_link or {}).get(x.link)
     c = cdjapan.get(x.catalog) if x.catalog else None
-    price = int(r.price) if r and r.price.isdigit() else None
-    subs = (c.subs if c and c.subs else '') or (r.subs_hint if r else '')
+    raw_price = (r.price if r and r.price.isdigit() else '') or (h.price if h and h.price.isdigit() else '')
+    price = int(raw_price) if raw_price else None
+    subs = (c.subs if c and c.subs else '') or (r.subs_hint if r else '') or (h.subs_hint if h else '')
     found = bool(c and c.found == '1')
     return [price, 'JPY' if price else '', subs,
             c.title_en if found else '', c.disc_region if found else '',
@@ -81,6 +83,7 @@ def main() -> None:
     # Japanese releases append 11-16 (see jp_extras); series rows append the
     # English series name at index 4 when one is known.
     rakuten = jpmeta.load_rakuten()
+    hmv_by_link = {row.link: row for row in jpmeta.load_hmv().values() if row.link}
     cdjapan = jpmeta.load_cdjapan()
     anilist = jpmeta.load_anilist()
 
@@ -104,7 +107,7 @@ def main() -> None:
                x.region,
                x.edition,
                ]
-        if extras := jp_extras(x, rakuten, cdjapan):
+        if extras := jp_extras(x, rakuten, cdjapan, hmv_by_link):
             row.extend(extras)
         return row
 

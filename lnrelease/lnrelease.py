@@ -1,5 +1,7 @@
 import sys
+import warnings
 
+import maaya
 import pages
 import parse
 import scrape
@@ -13,6 +15,10 @@ def main(only: set[str] | None = None) -> None:
     parse.main()
     write.main()
     pages.main()
+    try:
+        maaya.main()
+    except Exception as exc:
+        warnings.warn(f'maaya tracker failed: {exc}', RuntimeWarning)
 
 
 if __name__ == '__main__':

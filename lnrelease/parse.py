@@ -31,7 +31,7 @@ for file in Path('lnrelease/publisher').glob('*.py'):
 BOOKS = Path('books.csv')
 
 # sources whose rows are Japanese-market releases (parsed by jpmeta.parse)
-JP_SOURCES = {'Rakuten Books'}
+JP_SOURCES = {'Rakuten Books', 'HMV Japan'}
 
 
 def clean_code(code: str) -> str:

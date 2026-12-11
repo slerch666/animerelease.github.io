@@ -97,6 +97,7 @@ DELAYS = {
     # Japanese releases: Rakuten asks for <=1 req/s per app (429s below ~1.5s);
     # CDJapan robots.txt sets Crawl-Delay: 10; AniList allows ~30 req/min
     'openapi.rakuten.co.jp': (1.6, 2.4),
+    'www.hmv.co.jp': (1.5, 3),
     'www.cdjapan.co.jp': (10, 14),
     'graphql.anilist.co': (2.2, 3),
 }
