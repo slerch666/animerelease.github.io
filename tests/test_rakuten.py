@@ -166,6 +166,7 @@ class TestRegionMarketAndPagesExtras:
             'Frieren Vol.1 [Limited Release]',
             'Free',
             'https://www.cdjapan.co.jp/product/TBR-34001D',
+            '',
         ]
         assert pages.english_series_name('frieren', ani, cdj, [rel_jp]) == "Frieren: Beyond Journey's End"
         # Fallback to CDJapan series name when AniList has no English title

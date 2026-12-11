@@ -5,6 +5,7 @@ from operator import attrgetter
 from pathlib import Path
 
 import jpmeta
+import translate
 from scrape import SERIES
 from utils import Format, Series, Table
 from write import get_current, get_releases, write_page
@@ -14,8 +15,10 @@ YEAR = Path('year')
 DATA = Path('data.json')
 
 
-def jp_extras(x, rakuten: dict, cdjapan: dict, hmv_by_link: dict | None = None) -> list:
-    """[11 price, 12 currency, 13 subs, 14 title_en, 15 disc_region, 16 alt_link]
+def jp_extras(x, rakuten: dict, cdjapan: dict, hmv_by_link: dict | None = None,
+              mt: dict | None = None) -> list:
+    """[11 price, 12 currency, 13 subs, 14 title_en, 15 disc_region, 16 alt_link,
+    17 title_mt (machine translation, only when no official title_en)]
     for a Japanese release, or [] for everything else.
 
     subs: 'eng' (English subtitles) / 'none' (no English subs) / '' (unknown).
@@ -31,7 +34,8 @@ def jp_extras(x, rakuten: dict, cdjapan: dict, hmv_by_link: dict | None = None) 
     found = bool(c and c.found == '1')
     return [price, 'JPY' if price else '', subs,
             c.title_en if found else '', c.disc_region if found else '',
-            jpmeta.CDJAPAN_PRODUCT.format(x.catalog) if found else '']
+            jpmeta.CDJAPAN_PRODUCT.format(x.catalog) if found else '',
+            '' if (found and c.title_en) else translate.english(mt or {}, x.name)]
 
 
 def english_series_name(key: str, anilist: dict, cdjapan: dict, releases) -> str:
@@ -86,6 +90,9 @@ def main() -> None:
     hmv_by_link = {row.link: row for row in jpmeta.load_hmv().values() if row.link}
     cdjapan = jpmeta.load_cdjapan()
     anilist = jpmeta.load_anilist()
+    mt = translate.fill(x.name for x in releases
+                        if x.region == 'JP' and not (
+                            x.catalog and (c := cdjapan.get(x.catalog)) and c.found == '1' and c.title_en))
 
     def series_row(key: str) -> list:
         s = table[key]
@@ -107,7 +114,7 @@ def main() -> None:
                x.region,
                x.edition,
                ]
-        if extras := jp_extras(x, rakuten, cdjapan, hmv_by_link):
+        if extras := jp_extras(x, rakuten, cdjapan, hmv_by_link, mt):
             row.extend(extras)
         return row
 

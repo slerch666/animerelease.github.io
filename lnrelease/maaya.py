@@ -21,6 +21,7 @@ from urllib.parse import quote_plus
 from xml.sax.saxutils import escape as xml_escape
 
 import jpmeta
+import translate
 from session import Session
 from source.hmv import decode_hmv, parse_item_detail, parse_listing_page
 
@@ -160,6 +161,7 @@ def main() -> None:
         if fetched:
             jpmeta.save_hmv(hmv_cache)
 
+    mt = translate.fill(c['raw_title'] for c in cards)
     items: list[dict] = []
     for c in cards:
         row = hmv_cache.get(c['sku'])
@@ -176,6 +178,8 @@ def main() -> None:
             'id': f'hmv:{c["sku"]}',
             'sku': c['sku'],
             'title': c['raw_title'],
+            'titleEn': translate.english(mt, c['raw_title']),
+            'titleEnMT': True,
             'format': fmt,
             'edition': jpmeta.edition(c['raw_title']),
             'date': c['date'].isoformat() if c['date'] else '',

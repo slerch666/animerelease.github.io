@@ -56,6 +56,7 @@ class Stats:
 
 RATE_LIMITER = Lock()
 DELAYS = {
+    'api.mymemory.translated.net': (1, 2),
     'www.amazon.com': (10, 30),
     'books.apple.com': (10, 30),
     'itunes.apple.com': (10, 30),

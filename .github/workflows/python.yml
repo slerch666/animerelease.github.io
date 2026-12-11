@@ -102,7 +102,7 @@ jobs:
           # pages.main() can create a brand-new year/<n>.md that -u would miss
           git add year/
           # Japanese-release sidecar caches & Maaya Sakamoto feeds
-          git add rakuten.csv hmv.csv cdjapan.csv anilist.csv maaya.json maaya.xml 2>/dev/null || true
+          git add rakuten.csv hmv.csv cdjapan.csv anilist.csv translations.csv maaya.json maaya.xml 2>/dev/null || true
           if ! git diff --staged --quiet books.csv || ! git diff --staged --quiet maaya.json; then
             echo "deploy=1" >> "$GITHUB_OUTPUT"
           else
